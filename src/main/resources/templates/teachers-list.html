@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h3>Teachers List</h3>
+<table>
+<tr>
+<th>No</th>
+<th>Name</th>
+<th>Position</th>
+<th>department</th>
+</tr>
+
+<tr th:each="teacher,count :${teacherList}">
+<td th:text="${count.index+1}"></td>
+<td th:text="${teacher.name}"></td>
+<td th:text="${teacher.position}"></td>
+<td th:text="${teacher.department}"></td>
+<td>
+
+
+</td>
+
+</tr>
+
+</table>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h3>Major List</h3>
+
+<table>
+
+
+<tr th:each="major,count:${majorList}">
+<td th:text="${count.index+1}"></td>
+<td th:text="${major.majorName}"></td>
+<td th:text="${major.marks}"></td>
+<td>
+<a th:href="@{/major/getbyid(id=${major.id})}">edit</a>
+<a th:href="@{/major/delete(id=${major.id})}">remove</a>
+</td>
+</tr>
+
+</table>
+
+</body>
+</html>

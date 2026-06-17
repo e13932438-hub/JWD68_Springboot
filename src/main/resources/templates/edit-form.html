@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h3>Edit Student</h3>
+<form action="/update" method="post" enctype="multipart/form-data">
+
+<div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+</div>
+<input type="hidden" name="id" th:value="${student.id}"/>
+
+Name:
+<input type="text" name="name" th:value="${student.name}"/>
+<br><br>
+
+Email:
+<input type="email" name="email" th:value="${student.email}"/>
+<br><br>
+
+Current Photo:<br>
+<img th:src="@{/uploads/{img}(img=${student.imagePath})}" width="120"/>
+<br><br>
+
+New Photo:
+<input type="file" name="file" accept="image/*"/>
+<br><br>
+
+<button type="submit">Update</button>
+<a href="/students">Cancel</a>
+</form>
+</body>
+</html>
+

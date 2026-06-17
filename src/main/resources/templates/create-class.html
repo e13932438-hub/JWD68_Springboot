@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/css :: css}"></head>
+<div th:fragment="js"></div>
+<meta charset="UTF-8">
+<title>major</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+<h3> Create Class</h3>
+<section class="offer_section layout_padding-bottom">
+    
+    <div class="card shadow"> 
+    <div class="card-header bg-primary text-white">
+     <h4 class="mb-0">Create Class form</h4>
+      </div>
+       <div class="card-body">
+       <form th:action="@{/class/create}" th:object="${classObj}" method="post">
+       
+        <select th:field="*{teacherId}"multiple="multiple">
+       <option value="" >--Select Teacher--</option>
+    
+       <option th:each="teacher :${teacherList}"
+       th:value="${teacher.id}"
+       th:text="${teacher.name}">Teacher Name</option>
+       
+       
+       </select>
+       
+       <button type="submit">create</button>
+        </form> 
+       </div>
+  </div>
+  </section>
+ 
+ <div th:replace="~{fragments/footer :: footer}"></div>
+    <div th:replace="~{fragments/js :: js}"></div>
+  
+  </body>
+  </html>
+  
+
+
+

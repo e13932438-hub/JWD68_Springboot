@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Success</title>
+</head>
+<body>
+<h3>Upload Success</h3>
+
+<p>File Name : <span th:text="${filename}"></span></p>
+
+<img th:src="@{/uploads/{file}(file=${filename})}" width="200"/>
+
+<br><br>
+<a href="/students">View All Students</a> |
+<a href="/uploadForm">Upload Again</a>
+
+</body>
+</html>

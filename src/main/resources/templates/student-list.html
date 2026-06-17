@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Student List</title>
+</head>
+<body>
+<h3>Student List</h3>
+<a href="/uploadForm">+ Add New</a><br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Photo</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.email}"></td>
+        <td>
+            <img th:src="@{/uploads/{img}(img=${s.imagePath})}" width="80"/>
+        </td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${s.id})}">Edit</a>
+            </td>
+            
+    </tr>
+</table>
+</body>
+</html>
